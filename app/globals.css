@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-cinzel-decorative: var(--font-cinzel-decorative);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+
+/* ---------- Landing hero parallax ---------- */
+.hero-parallax {
+  container-type: size;
+}
+/* Same box for every layer: the painting's aspect ratio, covering the hero,
+   anchored so the figure (~66% across the art) stays in view on narrow screens. */
+.hero-stage {
+  aspect-ratio: 2130 / 1198;
+  /* on tall phones cap the zoom so the figure leaves sky for the name;
+     the hero's background continues the sky above the art */
+  --stage-w: max(100cqw, min(177.8cqh, 260cqw));
+  width: var(--stage-w);
+  left: calc((100cqw - var(--stage-w)) * 0.66);
+  transform: scale(1.07);
+  transform-origin: 50% 75%;
+}
+.hero-sway {
+  transform-origin: 50% 100%;
+  animation: hero-sway 7s ease-in-out infinite;
+}
+.hero-nod {
+  transform-origin: 50% 85%;
+  animation: hero-nod 4s ease-in-out infinite;
+}
+.hero-cue {
+  animation: hero-cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes hero-sway {
+  0%, 100% { transform: skewX(0deg); }
+  35% { transform: skewX(-0.9deg); }
+  65% { transform: skewX(0.45deg); }
+}
+@keyframes hero-nod {
+  0%, 100% { transform: rotate(-5deg); }
+  45% { transform: rotate(6deg) translateX(1px); }
+  70% { transform: rotate(2deg); }
+}
+@keyframes hero-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sway, .hero-nod, .hero-cue { animation: none; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Projects: pinned for (steps × 85svh) of scroll on desktop, one card change per step */
+@media (min-width: 1024px) {
+  .projects-pin { height: calc(100svh + var(--steps) * 85svh); }
+}
+
+/* Projects: pulse travelling down an architecture link */
+.flow-pulse { top: -50%; animation: flow-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes flow-pulse {
+  0% { top: -50%; opacity: 0; }
+  25% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse { animation: none; opacity: 0; }
+}

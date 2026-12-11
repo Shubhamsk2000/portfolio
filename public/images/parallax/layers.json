@@ -1,0 +1,41 @@
+{
+ "w": 2130,
+ "h": 1198,
+ "flowers": [
+  {
+   "src": "/images/parallax/flower-0.webp",
+   "x": 2074,
+   "y": 937,
+   "w": 56,
+   "h": 80
+  },
+  {
+   "src": "/images/parallax/flower-1.webp",
+   "x": 1781,
+   "y": 950,
+   "w": 89,
+   "h": 71
+  },
+  {
+   "src": "/images/parallax/flower-2.webp",
+   "x": 1974,
+   "y": 1010,
+   "w": 79,
+   "h": 62
+  },
+  {
+   "src": "/images/parallax/flower-3.webp",
+   "x": 753,
+   "y": 1036,
+   "w": 90,
+   "h": 78
+  },
+  {
+   "src": "/images/parallax/flower-4.webp",
+   "x": 1029,
+   "y": 1137,
+   "w": 78,
+   "h": 61
+  }
+ ]
+}
