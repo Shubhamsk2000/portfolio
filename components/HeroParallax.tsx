@@ -41,6 +41,16 @@ const FLOWERS = [
   { src: '/images/parallax/flower-4.webp', x: 1029, y: 1137, w: 78, h: 61, dur: 4.4, delay: -2.8 },
 ]
 
+/** One full-size layer: AVIF where supported (half the bytes), else the WebP. */
+function Layer({ src, alt }: { src: string; alt: string }) {
+  return (
+    <picture>
+      <source srcSet={src.replace('.webp', '.avif')} type="image/avif" />
+      <img src={src} alt={alt} width={ART_W} height={ART_H} loading="eager" decoding="sync" fetchPriority="high" draggable={false} className="absolute inset-0 h-full w-full select-none" />
+    </picture>
+  )
+}
+
 const POINTER_PX = 34 // max horizontal travel of the nearest layer
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
@@ -253,7 +263,7 @@ export default function HeroParallax() {
         {/* L4 sky, L3 bushes */}
         {LAYERS.slice(0, 2).map((l, i) => (
           <div key={l.src} ref={i === 0 ? skyRef : bushRef} className="absolute inset-0 will-change-transform">
-            <Image src={l.src} alt={l.alt} fill unoptimized loading="eager" fetchPriority="high" className="select-none" draggable={false} />
+            <Layer src={l.src} alt={l.alt} />
           </div>
         ))}
       </div>
@@ -287,7 +297,7 @@ export default function HeroParallax() {
       <div className="hero-stage absolute bottom-0 z-[2] pointer-events-none">
         {/* L2 me + rock + hill */}
         <div ref={hillRef} className="absolute inset-0 will-change-transform">
-          <Image src={LAYERS[2].src} alt={LAYERS[2].alt} fill unoptimized loading="eager" fetchPriority="high" className="select-none" draggable={false} />
+          <Layer src={LAYERS[2].src} alt={LAYERS[2].alt} />
           <PikachuPet />
         </div>
       </div>
@@ -299,7 +309,7 @@ export default function HeroParallax() {
         {/* L1 foreground grass + nodding daisies */}
         <div ref={fgRef} className="absolute inset-0 will-change-transform">
           <div className="hero-sway absolute inset-0">
-            <Image src={FOREGROUND.src} alt="" fill unoptimized loading="eager" className="select-none" draggable={false} />
+            <Layer src={FOREGROUND.src} alt="" />
             {FLOWERS.map((f) => (
               <div
                 key={f.src}

@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react'
  * Click = wave.
  *
  * Lives inside the hill layer, so it moves with the rock.
- * One sheet, /public/images/pet/pikachu.webp (15 cols × 4 rows of 228px cells), facing right (the boy
+ * One sheet, loaded only after the page itself, /public/images/pet/pikachu.avif (or .webp) (15 cols × 4 rows of 228px cells), facing right (the boy
  * is on the left, so the sprite is mirrored). Rows: 0 idle (8), 1 look up at the boy (13),
  * 2 lean over to peek at the laptop (15), 3 wave (6).
  * Coordinates are in the painting's 2130×1198 pixel space (feet / seat position).
@@ -19,7 +19,7 @@ const CELL = 205 // on-screen cell size, art px
 const SPOT = { x: 1672, y: 708 }
 const FEET = 222 / 228 // seat baseline inside a cell (fraction of height)
 
-const SHEET = { url: '/images/pet/pikachu.webp', cols: 15, rows: 4 }
+const SHEET = { url: '/images/pet/pikachu', cols: 15, rows: 4 }
 const ANIMS = {
   idle: { row: 0, n: 8, ms: 150 },
   boy: { row: 1, n: 13, ms: 170 },
@@ -83,17 +83,35 @@ export default function PikachuPet() {
       sprite.style.backgroundPosition = `${(col / (SHEET.cols - 1)) * 100}% ${(a.row / (SHEET.rows - 1)) * 100}%`
     }
 
+    // the sheet is large and decorative: fetch it once everything else has arrived, then fade in
+    let gone = false
+    const loadSheet = async () => {
+      for (const ext of ['avif', 'webp']) {
+        const img = new Image()
+        img.src = `${SHEET.url}.${ext}`
+        try { await img.decode() } catch { continue }
+        if (gone) return
+        sprite.style.backgroundImage = `url(${img.src})`
+        root.style.opacity = '1'
+        return
+      }
+    }
+    if (document.readyState === 'complete') loadSheet()
+    else window.addEventListener('load', loadSheet, { once: true })
+
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(stage)
     raf = requestAnimationFrame(tick)
     return () => {
+      gone = true
+      window.removeEventListener('load', loadSheet)
       cancelAnimationFrame(raf)
       io.disconnect()
     }
   }, [])
 
   return (
-    <div ref={rootRef} aria-hidden="true" className="absolute left-0 top-0 pointer-events-auto cursor-pointer" onClick={() => clickRef.current()}>
+    <div ref={rootRef} aria-hidden="true" className="absolute left-0 top-0 pointer-events-auto cursor-pointer opacity-0 transition-opacity duration-500" onClick={() => clickRef.current()}>
       {/* soft contact shadow on the rock */}
       <div
         className="pointer-events-none absolute left-[26%] top-[90%] h-[9%] w-[48%] rounded-[50%]"
@@ -111,7 +129,6 @@ export default function PikachuPet() {
           ref={spriteRef}
           className="absolute inset-0"
           style={{
-            backgroundImage: `url(${SHEET.url})`,
             backgroundSize: `${SHEET.cols * 100}% ${SHEET.rows * 100}%`,
             backgroundRepeat: 'no-repeat',
           }}
