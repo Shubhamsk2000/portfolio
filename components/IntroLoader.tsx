@@ -11,12 +11,14 @@ import Sprig from './Sprig'
  * the black parts like a pair of liquid curtains.
  *
  * Lives in the root layout, so it never replays on client-side navigation.
- * Click / tap / any key fast-forwards. The curtains wait for the page to load (up to MAX_WAIT).
+ * Click / tap / any key fast-forwards. The curtains wait only for the hero pictures (up to MAX_WAIT).
  * Styles are under "Intro loader" in globals.css; SiteMotion plays the hero on INTRO_REVEAL.
  */
 
-const MAX_WAIT = 8000 // ms: open even if images are still loading
-const FONT_WAIT = 1500
+const MAX_WAIT = 2500 // ms: open even if images are still loading
+const FONT_WAIT = 600
+const PACE = 2.2 // speed of the drawn sequence (1 = the original 4.7 seconds)
+const OUTRO_PACE = 1.25
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
@@ -33,6 +35,7 @@ export default function IntroLoader({ year }: { year: string }) {
     const $ = gsap.utils.selector(root)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let cancelled = false
+    const finish = () => setActive(false)
     let intro: gsap.core.Timeline | null = null
 
     html.style.overflow = 'hidden'
@@ -49,18 +52,14 @@ export default function IntroLoader({ year }: { year: string }) {
     root.addEventListener('pointerdown', skip)
     window.addEventListener('keydown', skip)
 
-    const pageLoaded = new Promise<void>((r) => {
-      if (document.readyState === 'complete') r()
-      else window.addEventListener('load', () => r(), { once: true })
-    })
-    const ready = Promise.race([pageLoaded, sleep(MAX_WAIT), skipped])
+    const heroImages = [...document.querySelectorAll<HTMLImageElement>('.hero-stage img[loading="eager"]')]
+    const heroLoaded = Promise.allSettled(heroImages.map((img) => img.decode()))
+    const ready = Promise.race([heroLoaded, sleep(MAX_WAIT), skipped])
 
     const reveal = () => {
       html.style.overflow = ''
       window.dispatchEvent(new Event(INTRO_REVEAL))
     }
-    const finish = () => setActive(false)
-
     const ctx = gsap.context(() => {})
 
     const buildIntro = () => {
@@ -149,10 +148,10 @@ export default function IntroLoader({ year }: { year: string }) {
       }
 
       ctx.add(() => { intro = buildIntro() })
-      if (skipping) intro!.timeScale(6)
+      intro!.timeScale(skipping ? 6 : PACE)
       await Promise.all([intro!.then(), ready])
       if (cancelled) return
-      ctx.add(() => { buildOutro().eventCallback('onComplete', finish) })
+      ctx.add(() => { buildOutro().timeScale(OUTRO_PACE).eventCallback('onComplete', finish) })
     }
     run()
 
