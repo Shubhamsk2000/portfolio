@@ -66,29 +66,30 @@ const ExperienceSection = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
+            <div data-motion="rise" className="inline-flex items-center gap-2 mb-3">
               <span className="h-px w-6 bg-zinc-400" />
               <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
                 Career // Chronicle
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative">
+            <h2 data-motion="title" className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative">
               Experience & Milestones
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-zinc-500 max-w-md font-light leading-relaxed">
+          <p data-motion="rise" className="text-sm sm:text-base text-zinc-500 max-w-md font-light leading-relaxed">
             Professional software engineering tenure, academic foundations at PICT, and competitive problem-solving credentials.
           </p>
         </div>
 
         {/* Work Timeline */}
         <div className="relative pl-6 sm:pl-10 border-l border-zinc-200 space-y-12 mb-20">
+          <span aria-hidden="true" data-motion="grow" className="absolute -left-px inset-y-0 w-px origin-top bg-zinc-900" />
           {experiences.map((exp) => (
             <div key={exp.id} className="relative group">
               {/* Timeline Dot */}
               <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-white border-2 border-zinc-900 group-hover:bg-zinc-900 group-hover:scale-125 transition-all duration-200" />
 
-              <div className="p-7 sm:p-9 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 hover:bg-white hover:border-zinc-300 hover:shadow-lg transition-all duration-300">
+              <div data-motion="rise" className="p-7 sm:p-9 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 hover:bg-white hover:border-zinc-300 hover:shadow-lg transition-all duration-300">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-zinc-900 font-cinzel-decorative">
@@ -139,7 +140,7 @@ const ExperienceSection = () => {
         <div className="mt-16 pt-12 border-t border-zinc-200/70 grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Education Card (7-cols) */}
-          <div className="lg:col-span-7">
+          <div data-motion="rise" className="lg:col-span-7">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-6 font-mono">
               Academic Foundation
             </h3>
@@ -148,7 +149,7 @@ const ExperienceSection = () => {
                 key={edu.id}
                 className="p-7 sm:p-8 rounded-2xl bg-zinc-50 border border-zinc-200/80 hover:bg-white hover:border-zinc-300 transition-all shadow-xs"
               >
-                <div className="flex items-start justify-between gap-4 mb-3">
+                <div className="flex max-sm:flex-wrap items-start justify-between gap-4 mb-3">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🎓</span>
                     <div>
@@ -176,7 +177,7 @@ const ExperienceSection = () => {
             <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-6 font-mono">
               Certifications & Highlights
             </h3>
-            <div className="space-y-4">
+            <div data-motion="group" className="space-y-4">
               {achievements.map((ach) => (
                 <div
                   key={ach.id}

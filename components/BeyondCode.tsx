@@ -1,8 +1,5 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
 
 const ArrowBadge = ({ dark = false }: { dark?: boolean }) => (
   <span
@@ -19,39 +16,19 @@ const ArrowBadge = ({ dark = false }: { dark?: boolean }) => (
 )
 
 export default function BeyondCode() {
-  const rootRef = useRef<HTMLElement>(null)
-
-  // reveal the cards one after another the first time the section scrolls into view
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
-        root.dataset.in = 'true'
-        io.disconnect()
-      },
-      { threshold: 0.15 },
-    )
-    io.observe(root)
-    return () => io.disconnect()
-  }, [])
-
-  const reveal = 'translate-y-8 opacity-0 transition-all duration-[900ms] ease-out group-data-[in=true]/sec:translate-y-0 group-data-[in=true]/sec:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100'
-
   return (
-    <section ref={rootRef} id="beyond" data-in="false" className="group/sec border-t border-zinc-200/80 bg-white py-20 text-zinc-900 sm:py-24">
+    <section id="beyond" className="border-t border-zinc-200/80 bg-white py-20 text-zinc-900 sm:py-24">
       <div className="mx-auto w-full max-w-[96rem] px-6 sm:px-12 md:px-20 lg:px-24">
         {/* Header */}
-        <div className={`mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end ${reveal}`}>
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2">
+            <div data-motion="rise" className="mb-3 inline-flex items-center gap-2">
               <span className="h-px w-6 bg-zinc-400" />
               <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">Off the clock</span>
             </div>
-            <h2 className="font-cinzel-decorative text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Beyond The Code</h2>
+            <h2 data-motion="title" className="font-cinzel-decorative text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Beyond The Code</h2>
           </div>
-          <p className="max-w-md text-sm font-light leading-relaxed text-zinc-500 sm:text-base">
+          <p data-motion="rise" className="max-w-md text-sm font-light leading-relaxed text-zinc-500 sm:text-base">
             Engineering is how I build. Books, films and drawing are how I think about everything else.
           </p>
         </div>
@@ -60,7 +37,8 @@ export default function BeyondCode() {
           {/* Books: the tall feature card, with the real covers */}
           <Link
             href="/books"
-            className={`group group/books relative flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl bg-[#f1ebdf] p-7 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[28rem] ${reveal}`}
+            data-motion="rise"
+            className="group group/books relative flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl bg-[#f1ebdf] p-7 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[28rem]"
           >
             <div className="flex items-start justify-between gap-6">
               <div>
@@ -73,7 +51,7 @@ export default function BeyondCode() {
               <ArrowBadge />
             </div>
 
-            <div className="relative mx-auto mt-8 w-[78%]">
+            <div data-motion="drift" className="relative mx-auto mt-8 w-[78%]">
               <Image
                 src="/books/shelf.webp"
                 alt="A row of illustrated books"
@@ -88,7 +66,8 @@ export default function BeyondCode() {
           {/* Cinema */}
           <Link
             href="/movies"
-            className={`group relative flex min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl bg-zinc-950 p-7 text-white sm:p-8 lg:col-span-5 [transition-delay:120ms] ${reveal}`}
+            data-motion="rise"
+            className="group relative flex min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl bg-zinc-950 p-7 text-white sm:p-8 lg:col-span-5"
           >
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl transition-transform duration-700 group-hover:scale-125" />
             <div className="relative flex items-start justify-between gap-6">
@@ -113,7 +92,8 @@ export default function BeyondCode() {
           {/* Art */}
           <Link
             href="/art"
-            className={`group relative flex min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 sm:p-8 lg:col-span-5 [transition-delay:240ms] ${reveal}`}
+            data-motion="rise"
+            className="group relative flex min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 sm:p-8 lg:col-span-5"
           >
             <div
               aria-hidden="true"

@@ -18,16 +18,16 @@ export default function ArtPage() {
           <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
             Creative Expression
           </span>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative mt-3">
+          <h1 data-motion="title" className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative mt-3">
             Art & Sketches
           </h1>
-          <p className="mt-4 text-lg text-zinc-600 font-light leading-relaxed">
+          <p data-motion="rise" className="mt-4 text-lg text-zinc-600 font-light leading-relaxed">
             A visual gallery of drawings, character designs, and digital illustrations. Coming soon with high-res artwork!
           </p>
         </div>
 
         {/* Placeholder / Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-motion="group" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {[1, 2, 3].map((item) => (
             <div
               key={item}

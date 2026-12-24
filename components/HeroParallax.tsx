@@ -262,14 +262,14 @@ export default function HeroParallax() {
       <div ref={titleRef} className="absolute inset-x-0 top-[16svh] z-[1] will-change-transform">
         <div className="mx-auto max-w-[96rem] px-6 sm:px-12 md:px-20 lg:px-24">
           <div className="max-w-2xl text-left">
-            <p className="mb-5 flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.4em] text-white/85">
+            <p data-hero="item" className="mb-5 flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.4em] text-white/85">
               <span className="h-px w-10 bg-white/60" />
               Software Engineer
             </p>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(10,40,100,0.35)] font-cinzel-decorative">
+            <h1 data-hero="title" className="text-4xl sm:text-6xl md:text-7xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(10,40,100,0.35)] font-cinzel-decorative">
               Shubham KondhalKaR
             </h1>
-            <div className="mt-10">
+            <div data-hero="item" className="mt-10">
               <a
                 href="/resume.pdf"
                 target="_blank"

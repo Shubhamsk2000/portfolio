@@ -48,17 +48,17 @@ const ContactSection = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
+            <div data-motion="rise" className="inline-flex items-center gap-2 mb-3">
               <span className="h-px w-6 bg-zinc-400" />
               <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
                 Connect // Inquiries
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative">
+            <h2 data-motion="title" className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 font-cinzel-decorative">
               Let&apos;s Build Together
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-zinc-500 max-w-md font-light leading-relaxed">
+          <p data-motion="rise" className="text-sm sm:text-base text-zinc-500 max-w-md font-light leading-relaxed">
             Whether you have a software engineering opportunity, a distributed systems challenge, or want to connect—my inbox is always open.
           </p>
         </div>
@@ -66,7 +66,7 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
           {/* Left Column: Details & Socials (5-cols) */}
-          <div className="lg:col-span-5 space-y-8">
+          <div data-motion="group" className="lg:col-span-5 space-y-8">
             {/* Status Pill */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200/70 text-xs font-medium text-emerald-800">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -145,7 +145,7 @@ const ContactSection = () => {
           </div>
 
           {/* Right Column: Clean Form (7-cols) */}
-          <div className="lg:col-span-7">
+          <div data-motion="rise" className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-3xl bg-zinc-50/80 border border-zinc-200/80 shadow-xs space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>

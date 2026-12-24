@@ -34,7 +34,7 @@
   --stage-w: max(100cqw, min(177.8cqh, 260cqw));
   width: var(--stage-w);
   left: calc((100cqw - var(--stage-w)) * 0.66);
-  transform: scale(1.07);
+  transform: scale(calc(1.07 * var(--hero-zoom, 1))); /* --hero-zoom: entrance, SiteMotion */
   transform-origin: 50% 75%;
 }
 .hero-sway {
@@ -73,18 +73,54 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Projects: pinned for (steps × 85svh) of scroll on desktop, one card change per step */
+/* Projects: pinned for (steps × 100svh) of scroll on desktop, one project change per step */
 @media (min-width: 1024px) {
-  .projects-pin { height: calc(100svh + var(--steps) * 85svh); }
+  .projects-pin { height: calc(100svh + var(--steps) * 100svh); }
 }
 
-/* Projects: pulse travelling down an architecture link */
-.flow-pulse { top: -50%; animation: flow-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-@keyframes flow-pulse {
-  0% { top: -50%; opacity: 0; }
-  25% { opacity: 1; }
-  100% { top: 110%; opacity: 0; }
+/* ---------- Intro loader (components/IntroLoader.tsx) ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  touch-action: none;
+  /* if the script never runs, don't leave visitors on a black screen */
+  animation: intro-failsafe 0s 15s forwards;
 }
+@keyframes intro-failsafe { to { visibility: hidden; } }
+.intro-curtain { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* equal side columns keep Sprig in the exact centre */
+.intro-row { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; visibility: hidden; }
+.intro-half { display: flex; flex-direction: column; width: max-content; font-size: clamp(1rem, 3vw, 2.25rem); }
+.intro-left { align-items: flex-end; justify-self: end; }
+.intro-mask { display: block; overflow: hidden; white-space: nowrap; }
+.intro-mask > span { display: block; }
+.intro-name { font-family: var(--font-cinzel-decorative), serif; line-height: 1.35; }
+.intro-year { color: #8d8d8d; font-family: var(--font-geist-mono), monospace; font-size: clamp(0.7rem, 1.2vw, 0.875rem); line-height: 1.6; }
+.intro-gap { position: relative; align-self: stretch; width: clamp(7rem, 22vw, 17rem); }
+.intro-pet {
+  --size: clamp(5.5rem, 12vw, 9rem);
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Site motion (components/SiteMotion.tsx) ---------- */
+/* room for Cinzel's swashes and the hero title's shadow around each masked line */
+.motion-line-mask { overflow-clip-margin: 0.25em; }
+
+/* Skills: pinned while the balloon is built (components/SkillSection.tsx) */
+.skills-pin { height: 560svh; }
 @media (prefers-reduced-motion: reduce) {
-  .flow-pulse { animation: none; opacity: 0; }
+  .skills-pin { height: auto; }
+  .skills-stage { position: relative; height: auto; min-height: 100svh; }
+  .skills-area { min-height: 55svh; }
+  .skills-body { grid-template-rows: 1fr; opacity: 1; }
 }
